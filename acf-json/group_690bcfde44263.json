@@ -186,6 +186,27 @@
             "save_other_choice": 0
         },
         {
+            "key": "field_6a1d4b7e0c1a1",
+            "label": "Carousel Autoplay",
+            "name": "carousel_autoplay",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Moves to the next slide every 6 seconds. It pauses while the visitor hovers or focuses the carousel, and doesn't play for visitors who ask their system to reduce motion.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
             "key": "field_690bd1c8fc641",
             "label": "Title",
             "name": "title",
@@ -339,7 +360,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf\/logos-carousel"
+                "value": "acf/logos-carousel"
             }
         ]
     ],
@@ -355,5 +376,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1776124751
+    "modified": 1795139918
 }

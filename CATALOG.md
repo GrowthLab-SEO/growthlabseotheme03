@@ -160,6 +160,7 @@ Root classes: `block logos-carousel`. Files: `blocks/block-logos-carousel/`.
 | Field | Label | Type | Options and notes |
 |---|---|---|---|
 | `background_type` | Background Type | select | `light` Light, `dark` Dark. default: `dark` |
+| `carousel_autoplay` | Carousel Autoplay | true_false | default: off. Moves to the next slide every 6 seconds. It pauses while the visitor hovers or focuses the carousel, and doesn't play for visitors who ask their system to reduce motion |
 | `title` | Title | text |  |
 | `title_tag` | Title Tag | select | `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `p`. default: `p` |
 | `logos` | Logos | repeater |  |
@@ -176,6 +177,7 @@ Prints the logo symbol of Site Options (`logo_symbol`).
 
 | Field | Label | Type | Options and notes |
 |---|---|---|---|
+| `carousel_autoplay` | Carousel Autoplay | true_false | default: off. Moves to the next slide every 6 seconds. It pauses while the visitor hovers or focuses the carousel, and doesn't play for visitors who ask their system to reduce motion |
 | `background_type` | Background Type | select | `light` Light, `dark` Dark, `image` Image. default: `light` |
 | `background_image` | Background Image | image | shown when background_type is "Image" |
 | `carousel_type` | Carousel Type | select | `custom` Custom Items, `case-result` Case Results, `team` Team Members, `post` Blog Posts, `testimonial` Testimonials |
