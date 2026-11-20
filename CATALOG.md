@@ -360,11 +360,14 @@ Fields of every page (and of the post types listed in each group): its hero, sid
 | ↳ `hero_cta_button_2` | Hero CTA Button 2 | link | shown when hero_style is "Homepage Hero Style 4" or hero_style is "Homepage Hero Style 6" |
 | ↳ `use_custom_badge_image` | Use Custom Badge Image | true_false | default: off |
 | ↳ `trust_badge_text` | Trust Badge Text | wysiwyg | shown when hero_style is "Homepage Hero Style 1" and use_custom_badge_image off |
+| ↳ `use_video_background` | Use Video Background | true_false | default: off. On: the hero background is a video. Off: background images (and the side portrait, in the styles that have one) |
+| ↳ `background_video` | Background Video | file | MP4 or WebM. It plays muted and in a loop, so keep it short and light (a few MB at most). shown when use_video_background on |
+| ↳ `background_video_poster` | Background Video Poster | image | Shown while the video loads, and instead of the video for visitors who ask their system to reduce motion. Use a frame of the video (WebP, 1920x1080). shown when use_video_background on |
 | ↳ `hero_pictures` | Hero Pictures | group |  |
-| ↳ ↳ `background_desktop` | Background Desktop | image |  |
-| ↳ ↳ `background_tablet` | Background Tablet | image |  |
-| ↳ ↳ `background_mobile` | Background Mobile | image |  |
-| ↳ ↳ `side_portrait` | Side Portrait | image | shown when hero_style is "Homepage Hero Style 6" or hero_style is "Homepage Hero Style 4" |
+| ↳ ↳ `background_desktop` | Background Desktop | image | shown when use_video_background off |
+| ↳ ↳ `background_tablet` | Background Tablet | image | shown when use_video_background off |
+| ↳ ↳ `background_mobile` | Background Mobile | image | shown when use_video_background off |
+| ↳ ↳ `side_portrait` | Side Portrait | image | shown when hero_style is "Homepage Hero Style 6" and use_video_background off or hero_style is "Homepage Hero Style 4" and use_video_background off |
 | ↳ ↳ `badge` | Badge | image | shown when use_custom_badge_image on and hero_style is "Homepage Hero Style 1" |
 | `hide_form_section` | Hide Form Section | true_false | default: off |
 | `hide_menu_section` | Hide Menu Section | true_false | default: off |
