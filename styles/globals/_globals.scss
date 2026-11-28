@@ -188,6 +188,7 @@ li a {
 li {
   p,
   span {
+    display: inline;
     font-family: var(--font-primary);
     color: rgb(var(--text));
     font-size: 1.6rem;
@@ -898,7 +899,6 @@ iframe {
     height: 500px;
   }
 }
-
 
 // Visually hidden text that stays available to screen readers (WordPress core pattern)
 .screen-reader-text {
