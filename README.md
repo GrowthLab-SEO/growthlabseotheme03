@@ -69,7 +69,7 @@ Plugins:
 | Gravity Forms | Required for forms | Contact Form block and footer form. Rendered through `render_gravity_form()`, which outputs nothing if Gravity Forms is inactive. |
 | ACF Gravity Forms add-on (provides the ACF `forms` field type) | Required for forms | The `contact_form` fields in the Contact Form block and Site Options use the `forms` field type. |
 | LuckyWP ACF Menu Field | Required | Provides the ACF `menu` field type used in Page - Options (custom header menu, footer links menu), Page - Sidebar (sidebar menus) and the Content Box Grid block. |
-| WP Pusher | Recommended | Deployment. The ACF JSON auto-sync runs on its `wppusher_theme_was_updated` / `wppusher_theme_was_installed` hooks. |
+| WP Pusher | Recommended | Deployment. The ACF JSON auto-sync also runs on its `wppusher_theme_was_updated` / `wppusher_theme_was_installed` hooks. |
 | EWWW Image Optimizer (or any tool that writes `image.jpg.webp` siblings) | Recommended | The picture helpers add a WebP `<source>` only when a `<file>.webp` exists next to the original. |
 
 Build tools (only needed to change SCSS/JS): Node.js with npm. No version is pinned in `package.json`; the build dependencies need Node 14 or newer, so use a current LTS.
@@ -83,7 +83,7 @@ Build tools (only needed to change SCSS/JS): Node.js with npm. No version is pin
 1. Deploy the theme to `wp-content/themes/growthlabseotheme03/` (WP Pusher, Git clone or upload). The compiled CSS/JS is committed, so no build step is needed on the server.
 2. Install and activate the plugins listed above.
 3. Activate **GrowthLab Theme 03** (Appearance > Themes), or a child theme of it.
-4. Make sure the field groups and post types are in the database: on WP Pusher deploys they are imported automatically (see below); otherwise go to **ACF > Field Groups** (and **ACF > Post Types**) and run **Sync available**.
+4. Make sure the field groups and post types are in the database: after a deploy they are imported automatically (see below); otherwise go to **ACF > Field Groups** (and **ACF > Post Types**) and run **Sync available**.
 5. Fill in **Site Options**, set the custom logo (Customizer > Site Identity), assign the **Main Menu** location and pick colors/fonts in the Customizer.
 6. Optional, once per site: `import_theme_images_to_folder()` in `functions.php` copies `assets/icons/*.svg` to `uploads/theme-icons/` and adds them to the Media Library. Its `?import_theme_images=1` trigger is commented out; enable it temporarily, run it once and comment it out again, since every run adds the icons again.
 
@@ -94,9 +94,9 @@ Defined in `theme-functions/acf-functions.php`:
 - **Load:** ACF's default load path is removed and field groups are loaded from the parent theme's `acf-json/` and, when a child theme is active, also from the child theme's `acf-json/`.
 - **Save:** field groups are saved to the **active** theme's `acf-json/` (`get_stylesheet_directory()`), i.e. the child theme when one is active. The folder is created automatically on the first save.
 
-### ACF sync on WP Pusher deploys
+### ACF sync on deploys
 
-An ACF sync closure in `theme-functions/acf-functions.php` runs on `wppusher_theme_was_updated` and `wppusher_theme_was_installed`:
+An ACF sync closure in `theme-functions/acf-functions.php` imports the parent theme's JSON into the database. It runs after every deploy, whatever brought the new files: on WP Pusher's `wppusher_theme_was_updated` and `wppusher_theme_was_installed` actions, and on the first admin or cron request that runs a new theme `Version` (Dashboard › Updates, automatic updates, a zip upload, Git or FTP). The version last seen is kept in the `acf_json_parent_sync_version` option.
 
 - It only runs when this theme's folder is the active stylesheet or template, and only if ACF is loaded.
 - It hashes the parent's `acf-json/group_*.json`, `post_type_*.json` and `taxonomy_*.json` files and compares the hash with the `acf_json_parent_sync_hash` option. If nothing changed, it stops.
@@ -464,7 +464,7 @@ How it works (`theme-functions/helpers.php`):
 The list of block folders is cached in a transient for 24 hours. It is rebuilt automatically when a `block.json` path or modification time changes, on every admin request when `WP_DEBUG` is on, and on theme switch (for both the new and the previous theme). If it is still missing, use **Theme Tools > Clear block cache** in the admin bar, then reload the editor. Also check that `block.json` has a `name` and that ACF PRO is active.
 
 **ACF shows "Sync available" for field groups or post types.**
-The JSON in `acf-json/` is newer than the database copy (for example after a Git pull without WP Pusher, or when the deploy sync hit its time limit). Run **Sync** in ACF > Field Groups (and ACF > Post Types). On a child theme, edits are saved to the child's `acf-json/`, and those groups are skipped by the deploy sync.
+The JSON in `acf-json/` is newer than the database copy (for example when the deploy sync hit its time limit). Run **Sync** in ACF > Field Groups (and ACF > Post Types). On a child theme, edits are saved to the child's `acf-json/`, and those groups are skipped by the deploy sync.
 
 **CSS or JS changes do not show up.**
 The theme only loads the `-min` files: run `npm run build` (or keep `npm run watch` running) and commit the compiled output. Global and block CSS is inlined in `<head>`, so clear any page cache after deploying.
